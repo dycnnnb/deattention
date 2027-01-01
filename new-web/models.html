@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模型介绍 | DeAttention</title>
+<link rel="stylesheet" href="./site.css">
+<link rel="stylesheet" href="./models.css">
+<script type="module" src="./models.shell.js"></script>
+<script type="module" src="./models.js"></script>
+<link rel="stylesheet" href="./companion.css">
+<script src="./companion.js" defer></script>
+<body class="atlas">
+<header><div class="wrap"><a class="brand" href="./"><img src="./mark.svg" width="27" height="27" alt="">DeAttention</a>
+<!-- From Uiverse.io by themrsami - https://uiverse.io/themrsami/quick-zebra-71
+MIT License, Copyright (c) themrsami (themrsami) -->
+<details class="tree"><summary><svg width="25" height="25" viewBox="0 0 18 14" aria-hidden="true"><path fill="#ffa000" d="M16.2 1.75H8.1L6.3 0H1.8C.81 0 0 .7875 0 1.75V12.25C0 13.2125 .81 14 1.8 14H15.165L18 9.1875V3.5C18 2.5375 17.19 1.75 16.2 1.75Z"/><rect y="2" width="18" height="12" rx="1.8" fill="#ffca28"/></svg>模型分类</summary>
+<nav><b>视觉注意力</b><a href="#vision">DeepGaze IIE · UNISAL</a><a href="#vision">DeAttention v1 · Static v2</a><b>会话预测</b><a href="#demo">v4.3 · 观看与持续预测</a><a href="#logit">早期逻辑回归 · 参数</a><a href="#gru">GRU · 间隔衰减 GRU</a><b>推荐与干预</b><a href="#policy">四状态 · 影子验证</a></nav></details></div></header>
+<main class="wrap">
+<section id="demo">
+<small>01 / MODEL EXPLORER</small>
+<h1>DeAttention 模型介绍</h1>
+<p>有时我们没认真看完一条视频，却又接着划了很多条。DeAttention 把这两种行为分开预测，研究何时适合提供结束观看的选择。是否想停，仍由观看者自己判断。</p>
+<h2>v4.3 · 观看与持续预测</h2>
+<article><b>两个预测目标</b><p>在本条视频开始时，Watch 预测它会不会被观看超过 3 秒。Continuation 预测在同一会话中，本条之后是否还会出现至少 5 条视频，不要求每条都看满 3 秒。</p></article>
+<article><b>输入 · 44 项特征</b><p>从第 6 条开始预测。相邻曝光时间差减去上一条观看时长，得到净间隔。超过 300 秒就另起一段；负值在计算间隔特征时按 0 处理。主类目优先用二级，缺失时回退到一级。</p></article>
+<article><b>每个目标独立训练</b><p>XGBoost 使用原始特征，包含 300 棵深度为 3 的树，学习率 0.06。多层感知机（MLP）按训练均值和标准差标准化输入，再经过两层各 64 个单元的 ReLU 隐藏层。两者分别输出概率，最后取平均。</p></article>
+<article><b>从观看记录到概率</b><div>
+<p>把 44 项特征记作 x。以最近一条的观看秒数 t 为例，取对数能减小极长观看记录对数值范围的影响。</p>
+<div class="equation">x<sub>时长</sub> = ln(1 + t)</div>
+<p>用二分类 GBDT 的常见写法表示，初始分数 b 加上每棵树的贡献 f，再通过 Sigmoid 函数映射到 0 和 1 之间。这里把学习率计入每棵树的贡献。</p>
+<div class="equation">F(x) = b + ∑<sub>m=1</sub><sup>M</sup> f<sub>m</sub>(x)<br>P<sub>GBDT</sub>(T &gt; 3 | x) = 1 / (1 + e<sup>−F(x)</sup>)</div>
+<p>M 是树的数量，T 是本条视频的观看秒数。比如 F(x) = 0 时，观看模型中树分支给出的概率是 50%，并不意味着用户有一半的可能想退出。</p>
+</div></article>
+<article><b>观看预测 · 44 维</b><p>按用户留出测试，五次 AUC 为 0.7329 ± 0.0096，PR-AUC 为 0.8391，Brier 分数为 0.1830，校准误差 ECE 为 0.0074。</p></article>
+<article><b>持续预测 · 44 维</b><p>AUC 为 0.6800 ± 0.0111，PR-AUC 为 0.6513，Brier 分数为 0.2233，ECE 为 0.0118。与同口径的 51 维版本（0.6812）相比，去掉网站缺少的 7 项全局特征后，AUC 低了 0.0012。</p></article>
+<article><b>模拟器中的限制</b><p>网站只能用本次浏览历史和一级标签，预测效果需要另行验证。v4.3 不可用时回退至 v4.2，只显示观看预测，不推断象限或建议动作。</p></article>
+<article><b>先合并概率，再评估</b><div><div class="equation">p<sub>集成</sub> = (p<sub>GBDT</sub> + p<sub>MLP</sub>) / 2</div><p>例如两者对同一条视频给出 0.60 和 0.80，合并后是 0.70。用全部样本的合并概率重新计算 AUC，不能直接平均两个模型的 AUC。</p></div></article>
+<p>来源：DeAttention v4.3 双模型离线报告 · 2026-12-30。清华 ShortVideo 数据集共 267,771 个预测样本，按用户划分，随机种子 0 至 4。以上报告五次留出的均值和标准差。AUC 衡量区分能力，不代表退出意愿或干预效果。</p>
+<details class="params" id="logit"><summary>早期逻辑回归 · 查看 40 个输入、标准化参数与回归系数</summary>
+<p>z = 截距 + Σ wᵢ × (xᵢ − μᵢ) / σᵢ，概率 = 1 / (1 + exp(−z))。ln1p 表示 ln(1 + x)。截距：<span id="bias"></span>。表中数值保留五位小数，计算使用原精度。</p>
+<div class="scroll"><table><thead><tr><th>变量</th><th>均值 μ</th><th>尺度 σ</th><th>权重 w</th></tr></thead><tbody></tbody></table></div></details>
+</section>
+<section id="vision"><small>02 / VISUAL ATTENTION</small><h2>起点：从画面预测注视分布</h2>
+<article><b>视觉基线</b><p>DeepGaze IIE 对单帧生成二维注视概率图。早期研究也用 UNISAL 作对照。两张归一化热图逐像素取较小值再求和，得到重叠度 C。它不是摄像头实测轨迹。</p></article>
+<article><b>热区重叠度</b><div><div class="equation">C = ∑<sub>i</sub> min(P<sub>i</sub>, Q<sub>i</sub>)</div><p>P 和 Q 分别是前后两张画面的预测分布，i 表示像素位置。完全重合时 C = 1，完全分离时 C = 0。实验没有发现重叠度与继续观看之间的稳定关系，因此热图不用于判断退出意图。</p></div></article>
+<article><b>DeAttention v1</b><p>109,809 个可训练参数。卷积编码器融合局部和上下文特征，通过门控平衡中心分布和偏离中心的预测，再做分时校准。随机初始化，不加载 DeepGaze 权重。</p></article>
+<article><b>Static v2</b><p>只取第一张可解码画面，预测单张空间分布，再去除补边、映射回原图。它不预测观看时长。<a href="./studio/">进入 Lab 查看 DeepGaze 预测 ↗</a></p></article>
+<article><b>研究转向</b><p>957 张首帧、5,104 对相邻视频中，DeepGaze 重叠度从低到高三组的超 3 秒观看率为 72.9%、71.4%、72.7%。没有稳定递增关系，因此下一阶段转向观看历史，不把热图直接拼入会话模型。</p></article></section>
+<section id="gru"><small>03 / SESSION STATE</small><h2>会话模型怎样保留历史？</h2>
+<p>每次预测只看候选曝光前已结束的 1 至 5 条记录。同秒顺序有歧义、观看时间重叠或间隔超过 300 秒时切断历史。目标是已记录曝光的观看时长严格大于 3 秒，不是判断用户想不想退出。</p>
+<article><b>历史分支 · 5 × 5</b><p>每条输入观看秒数与原片秒数的 ln1p、最高为 1 的观看比例、是否超过 3 秒、是否与候选同类。由早到晚输入 GRU，左侧补位跳过。逻辑回归则展平为 25 维，另接 5 个间隔值。</p></article>
+<article><b>状态更新 · 32 维</b><p>普通 GRU 直接传递上一步状态。衰减版先将每个通道乘以 exp(−softplus(θ) × 间隔秒数 / 60)，再更新。θ 共 32 个，初值 −2。间隔越久，旧状态保留越少。</p></article>
+<article><b>上下文 · 10 维</b><p>此前训练集热度、候选时长、距上次曝光秒数、历史位置均取 ln1p；另接 UTC+8 时刻的正弦和余弦、连续快划、连续超 3 秒、连续同候选类目三项长度除以 5，以及类目是否已知。</p></article>
+<article><b>拼接与输出</b><p>32 维隐藏状态与 10 维上下文拼成 42 维 → 全连接 32 → SiLU → 全连接 1 → Sigmoid。GRU 单元 3,744 个参数，输出头 1,409 个；普通版共 5,153 个，衰减版 5,185 个。</p></article>
+<article><b>训练配置</b><p>随机种子 42，AdamW，学习率 0.002，权重衰减 0.01，批量 768，梯度范数上限 2，二元交叉熵（logits），训练 12 轮，按开发集 AUC 选轮次。用户按 70/15/15 划分，合格样本分别为 74,364 / 14,784 / 16,717。</p></article>
+<h3>同一测试集 · ROC AUC</h3><div id="scores"></div>
+<p>衰减版比普通 GRU 高 0.0015。主要差异来自加入历史状态，而非衰减本身。早期报告的 0.715 使用不同样本口径，不在这里并列比较。</p></section>
+<section id="policy"><small>04 / SHADOW MODE</small><h2>从两种概率到四种会话状态</h2>
+<p>离线测试分别用各次训练集的预测中位数划分高低。网站使用全量训练样本重新计算的中位数：观看 71.78%，持续 46.75%。高低是相对值，不是退出意愿的分界线。</p>
+<article><b>投入观看</b><p>观看预测较高时，建议不打扰（L0）。其中高持续组平均还有 9.4 条曝光，低持续组有 4.7 条。后者有 22.7% 的样本已是会话最后一条。</p></article>
+<article><b>兴趣减弱</b><p>两项预测都低时，后续曝光平均为 5.8 条。此时或首次出现低观看、高持续且未连续快划时，建议继续观察（L1）。</p></article>
+<article><b>惯性滑动候选</b><p>低观看、高持续占测试样本的 33.0%，后续曝光平均 16.2 条，9.8% 的样本是会话最后一条。连续两次落入这一象限，或处于这一象限且此前已看至少 5 条、连续快划至少 2 条，才建议提供暂停选择（L2）。</p></article>
+<article><b>确认收尾</b><p>退出由用户主动选择。只有用户确认收尾（L3），才进入含当前视频在内的三条队列。每条手动播放，可随时取消或提前结束。</p></article>
+<p>影子验证只显示建议，不按模型分数重排或中断播放。网站未开启研究日志和意愿问卷。上述比例按预测样本而非人数计算，不能证明主观意愿或干预效果。</p>
+<a href="./simulator/">进入短视频模拟 ↗</a></section>
+<section id="bridge"><small>05 / CONTENT BRIDGE · 2026.12.23</small><h2>新视频没有观看历史，怎么办？</h2>
+<p>LightGCN 从用户与视频的交互图学习向量。没有训练交互的视频缺少协同信号，ContentBridge 的目标是从画面和文字估计同一空间中的视频向量。这是独立推荐实验，不是上面的会话预测器。</p>
+<article><b>LightGCN · 图分支</b><p>清华训练集 10,000 位用户，153,561 个视频中 80,158 个有训练边，73,403 个冷启动。239,315 条训练边，2 层传播，向量 64 维。BPR + Adam，学习率 0.015，正则 0.001，训练及最优轮次均为 40。Pexels 不参与训练。</p></article>
+<article><b>内容分支 · 868 维</b><p>按视频行对齐，先放图像 768 维，再接文本 100 维，沿特征轴拼接。维数为脚本预期值。活跃视频按 85/15 拆分，只用桥接训练部分拟合逐列均值和标准差。</p></article>
+<article><b>映射到 64 维</b><p>868 → 512 → 256 → 64。前两层依次使用 LayerNorm、GELU、Dropout（0.15、0.10）。目标为 LightGCN 的视频向量，损失为均方误差 + 0.1 × 余弦嵌入损失。</p></article>
+<article><b>桥接脚本默认值</b><p>AdamW，学习率 0.001，权重衰减 0.0001，余弦退火，批量 1,024，40 轮，种子 42。另有岭回归方案 α = 100。这里描述训练方案，不代表已在线启用。</p></article>
+<article><b>只看图模型的结果</b><p>抽样 1,500 位用户，整体测试 Recall@20 为 0.03271，NDCG@20 为 0.01819。仅暖视频分别为 0.04081 和 0.02163。两组评估范围不同，不能相减作为桥接增益。</p></article>
+</section>
+</main></body></html>

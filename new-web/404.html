@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0e0e11">
+  <title>页面不见了 | DeAttention</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/site.css?v=motion5">
+  <script src="/navigation.js?v=motion5" defer></script>
+  <style>
+    :root { color-scheme: dark; background: #0e0e11; color: #f3f4ed; font: 16px/1.6 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    .not-found { width: min(840px, calc(100% - 40px)); min-height: 100vh; min-height: 100svh; margin-inline: auto; display: grid; grid-template-rows: auto 1fr; padding-block: 24px; }
+    .not-found-brand { display: inline-flex; align-items: center; gap: 9px; width: max-content; color: inherit; font-size: 17px; font-weight: 750; text-decoration: none; }
+    .not-found-main { display: grid; grid-template-columns: 1fr minmax(0, 250px); align-items: center; gap: 42px; padding-block: 36px 56px; }
+    .not-found-code { margin: 0; font: 700 76px/1 Consolas, monospace; color: #e0ff69; }
+    h1 { margin: 14px 0 8px; font-size: 37px; line-height: 1.25; }
+    .not-found-detail { margin: 0 0 26px; color: #babcc1; }
+    .not-found-home { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding-inline: 14px; border: 1px solid #686d53; border-radius: 5px; color: #e0ff69; text-decoration: none; }
+    .not-found-home:hover { background: #e0ff69; color: #11140c; }
+    .not-found a:focus-visible { outline: 2px solid #e0ff69; outline-offset: 4px; }
+    .not-found-home svg { width: 18px; height: 18px; }
+    .not-found-face { display: block; width: min(100%, 210px); height: auto; color: #c7dad3; justify-self: center; }
+    .not-found-eyes { transform: translateY(15px); animation: da-404-eyes 1s .3s both; }
+    .not-found-lid { animation: da-404-lid 4s 1s infinite; }
+    .not-found-pupil { animation: da-404-pupil 4s 1s infinite; }
+    .not-found-nose { transform: translateY(22.5px); animation: da-404-nose 1s .3s both; }
+    .not-found-mouth-left { animation: da-404-mouth-left 1s .3s both; }
+    .not-found-mouth-right { animation: da-404-mouth-right 1s .3s both; }
+    @keyframes da-404-eyes { from { transform: translateY(112.5px); } to { transform: translateY(15px); } }
+    @keyframes da-404-lid { 0%, 40%, 45%, 100% { transform: none; } 42.5% { transform: translateY(17.5px); } }
+    @keyframes da-404-pupil {
+      0%, 37.5%, 40%, 45%, 87.5%, 100% { stroke-dashoffset: 0; transform: none; }
+      12.5%, 25%, 62.5%, 75% { transform: translateX(-35px); }
+      42.5% { stroke-dashoffset: 35; transform: translateY(17.5px); }
+    }
+    @keyframes da-404-nose { from { transform: none; } to { transform: translateY(22.5px); } }
+    @keyframes da-404-mouth-left { 0%, 50% { stroke-dashoffset: -102; } 100% { stroke-dashoffset: 0; } }
+    @keyframes da-404-mouth-right { 0%, 50% { stroke-dashoffset: 102; } 100% { stroke-dashoffset: 0; } }
+    @media (max-width: 540px) {
+      .not-found-main { grid-template-columns: 1fr; justify-items: center; align-content: center; gap: 24px; text-align: center; }
+      .not-found-face { grid-row: 1; width: 115px; }
+      .not-found-code { font-size: 61px; }
+      h1 { font-size: 29px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .not-found-face * { animation: none; } }
+  </style>
+<link rel="stylesheet" href="/companion.css">
+<script src="/companion.js" defer></script>
+</head>
+<body>
+  <div class="not-found">
+    <a class="not-found-brand" href="/"><img src="/mark.svg" alt="" width="25" height="25">DeAttention</a>
+    <main class="not-found-main">
+      <div>
+        <p class="not-found-code">404</p>
+        <h1>页面不见了</h1>
+        <p class="not-found-detail">链接可能已更改，或者这个页面不存在。</p>
+        <a class="not-found-home" href="/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7m7 7H5"/></svg>返回首页</a>
+      </div>
+      <svg class="not-found-face" viewBox="0 0 320 380" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="25">
+          <g class="not-found-eyes">
+            <g transform="translate(15,0)">
+              <polyline class="not-found-lid" points="37,0 0,120 75,120"/>
+              <polyline class="not-found-pupil" points="55,120 55,155" stroke-dasharray="35 35"/>
+            </g>
+            <g transform="translate(230,0)">
+              <polyline class="not-found-lid" points="37,0 0,120 75,120"/>
+              <polyline class="not-found-pupil" points="55,120 55,155" stroke-dasharray="35 35"/>
+            </g>
+          </g>
+          <rect class="not-found-nose" x="132.5" y="112.5" width="55" height="155" rx="4"/>
+          <g transform="translate(65,334)" stroke-dasharray="102 102">
+            <path class="not-found-mouth-left" d="M 0 30 C 0 30 40 0 95 0"/>
+            <path class="not-found-mouth-right" d="M 95 0 C 150 0 190 30 190 30"/>
+          </g>
+        </g>
+      </svg>
+    </main>
+  </div>
+</body>
+</html>

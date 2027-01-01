@@ -1,0 +1,15 @@
+/studio/
+  Permissions-Policy: camera=(self), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob:; media-src 'self' blob: https://video.dycproject.dpdns.org; connect-src 'self' https://gaze-api.dycproject.dpdns.org https://lab-api.dycproject.dpdns.org:51273; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
+  Referrer-Policy: no-referrer
+
+/studio/models/face_landmarker.task
+  Cache-Control: public, max-age=86400
+
+/studio/vendor/*
+  Cache-Control: public, max-age=86400
+
+/simulator/
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
+  Referrer-Policy: no-referrer

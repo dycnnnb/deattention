@@ -1,0 +1,177 @@
+.study-bear {
+  position: fixed;
+  z-index: 80;
+  right: 14px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  width: 96px;
+  pointer-events: none;
+}
+.study-bear > svg { position:absolute; width:0; height:0; }
+.study-bear button {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.study-bear .bear-pet {
+  display: block;
+  width: 100%;
+  aspect-ratio: 200/172;
+  filter: drop-shadow(0 4px 5px #0006);
+}
+.bear-pet span {
+  display: block;
+  height: 100%;
+  /* 200 x 172 viewport on the original 640 x 360 animated sheets. */
+  background: url('./companion-assets/companion/bear-rest.gif') 22.727% 0 / 320% auto no-repeat;
+  filter: url(#bear-key);
+  animation: bear-breathe 3s ease-in-out infinite;
+}
+.bear-pet[data-pose="look"] span {
+  background-position: 77.273% 0;
+}
+.bear-pet[data-pose="pause"] span { background-position:22.727% 94%; }
+.bear-pet[data-pose="sleep"] span { background-position:77.273% 94%; }
+.bear-pet:is([data-pose="roll"],[data-pose="stretch"],[data-pose="cookie"]) span {
+  background-image:url('./companion-assets/companion/bear-play.gif');
+}
+/* Keep the white outer border of the second sheet outside each viewport. */
+.bear-pet[data-pose="roll"] span {
+  background-position:22.727% 8%;
+  clip-path:inset(4% 0 6%);
+}
+.bear-pet[data-pose="stretch"] span, .bear-pet[data-pose="cookie"] span {
+  background-position:22.727% 90%;
+  clip-path:inset(0 0 2%);
+}
+.bear-pet[data-pose="cookie"] span { background-position-x:76%; }
+.study-bear aside {
+  position:absolute; bottom:100%; right:0; width:min(260px,90vw);
+  background:linear-gradient(145deg,#cdfaff20,transparent 42%,#96e6d40d),#131a20ed;
+  color:#f6fafb; border-radius:22px; border:1px solid #ffffff42;
+  padding:14px; box-shadow:inset 0 1px 1px #fff4,inset 0 -1px 2px #b5edff21,0 14px 40px #0006;
+  scrollbar-width:thin; overscroll-behavior:contain;
+  font:14px/1.6 system-ui; pointer-events:auto;
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .study-bear aside{
+    background-color:rgba(12,20,26,.76);
+    -webkit-backdrop-filter:blur(26px) saturate(165%);
+    backdrop-filter:blur(26px) saturate(165%);
+  }
+}
+.study-bear header { display:flex; align-items:center; justify-content:space-between; }
+.study-bear aside button { color:#b5f2e4; min-height:32px; border:none; padding:0; background:none; font:13px system-ui; }
+.study-bear aside p { margin:4px 0; color:inherit; font:inherit; }
+.study-bear aside p { overflow-wrap:anywhere; }
+.study-bear .ia-log{max-height:clamp(90px,calc(42dvh - 215px),280px);overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;white-space:pre-wrap;scrollbar-width:thin}
+.study-bear .ia-log div{margin:6px 0;padding:7px 10px;border-radius:8px;width:fit-content;max-width:88%;box-sizing:border-box}
+.study-bear .ia-log div:nth-child(odd){background:#a5edda;color:#112823;margin-left:auto}
+.study-bear .ia-log div:nth-child(even){background:#ffffff17;color:white}
+.study-bear aside header button{font:13px system-ui}
+.study-bear aside p:empty{display:none}
+.atlas main .equation{cursor:help}
+/* From Uiverse.io by Cobp - https://uiverse.io/Cobp/cowardly-goat-90
+MIT License, Copyright (c) Cobp (Fabio Cobb) */
+.study-bear aside:has(form){width:332px;max-width:calc(100vw - 20px);left:var(--chat-left);right:auto;padding:14px}
+.study-bear aside form{margin:10px 0}
+.study-bear .ia-line{
+  display:grid;grid-template-columns:36px minmax(0,1fr) 36px;align-items:center;gap:9px;
+  padding:5px;border:1px solid #ffffff40;border-radius:30px;background:#ffffff12;
+  box-shadow:inset 0 1px 2px #ffffff1a;transition:border-color .2s,box-shadow .2s;
+}
+.study-bear .ia-line:focus-within{border-color:#abf4e4;box-shadow:0 0 0 3px #abf4e41a}
+.study-bear aside form input,.study-bear aside form input:focus{
+  box-sizing:border-box;min-width:0;width:100%;margin:0;padding:0;border:0;outline:none;
+  background:transparent;box-shadow:none;color:white;caret-color:#b6ffea;font:16px/22px system-ui;
+}
+.study-bear aside form input::placeholder{color:#ced6dc}
+.study-bear .ia-line button{display:grid;place-items:center;border-radius:50%;background:#ffffff19;color:white;width:36px;height:36px;font:22px system-ui;transition:transform .3s}
+.study-bear .ia-line button:hover{transform:scale(1.07)}
+.study-bear .ia-line .ia-send{background:linear-gradient(140deg,#e7ff89,#92e3db);color:#152721}
+.study-bear .ia-send:disabled{opacity:.6}
+.study-bear .ia-line button[aria-expanded=true]{transform:rotate(45deg)}
+.study-bear .ia-ideas button{display:block;text-align:left;font-size:13px}
+.study-bear form [hidden]{display:none}
+.study-bear .ia-stop:not([hidden]){
+  display:flex;align-items:center;justify-content:center;gap:16px;width:100%;
+  height:54px;font:600 13px system-ui;background:#ffffff14;border-radius:40px;
+}
+/* From Uiverse.io by andrew-manzyk - https://uiverse.io/andrew-manzyk/young-walrus-64
+MIT License, Copyright (c) andrew-manzyk (Andrew Manzyk) */
+.study-bear .ia-loader{
+  position:relative;width:100px;height:100px;flex:none;margin:-30px;
+  border-radius:50%;transform:scale(.4);
+  box-shadow:0 0 25px #ffbf4780,0 20px 50px #bf4a1d80;
+  animation:bear-hue 6s ease-in-out infinite;
+}
+.study-bear .ia-loader::before{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  border-top:1px solid #ffbf48;border-bottom:1px solid #be4a1d;
+  background:linear-gradient(#ffbf4740,#bf4a1d80);
+  box-shadow:inset 0 10px 10px #ffbf4780,inset 0 -10px 10px #bf4a1d80;
+}
+.study-bear .ia-loader svg{position:absolute;inset:0;width:100px;height:100px}
+#bear-ai-clip{filter:contrast(15);animation:bear-round 1s linear infinite}
+#bear-ai-clip polygon{filter:blur(7px);transform-origin:60% 40%;animation:bear-spin 2s linear infinite}
+#bear-ai-clip polygon:first-child{animation:none;transform-origin:75% 25%;transform:rotate(90deg)}
+#bear-ai-clip polygon:nth-child(2){transform-origin:50% 50%;animation-direction:reverse}
+#bear-ai-clip polygon:nth-child(3){transform-origin:50% 60%;animation-delay:-.667s}
+#bear-ai-clip polygon:is(:nth-child(4),:nth-child(5)){transform-origin:40% 40%;animation-direction:reverse}
+#bear-ai-clip polygon:nth-child(5){animation-delay:-1s}
+#bear-ai-clip polygon:nth-child(7){animation-delay:-1.333s}
+@keyframes bear-spin{to{transform:rotate(360deg)}}
+@keyframes bear-round{0%,60%,100%{filter:contrast(15)}20%,40%{filter:contrast(3)}}
+@keyframes bear-hue{
+  0%,100%{filter:hue-rotate(0deg)}20%{filter:hue-rotate(-30deg)}
+  40%{filter:hue-rotate(-60deg)}60%{filter:hue-rotate(-90deg)}80%{filter:hue-rotate(-45deg)}
+}
+@media(prefers-reduced-motion:reduce){.study-bear .ia-stop *{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.study-bear .ia-stop *,.study-bear .ia-stop *::before,.study-bear .ia-stop *::after{animation:none}}
+.study-bear .bear-pet { cursor:grab; touch-action:none; user-select:none; }
+.study-bear.dragging .bear-pet { cursor:grabbing; }
+.study-bear.left { left:0; right:auto; }
+.study-bear.left aside { left:8px; right:auto; }
+.study-bear.below aside { bottom:auto; top:100%; }
+.study-bear aside { box-sizing:border-box; max-height:42dvh; overflow:auto; }
+.study-bear aside header { position:static; background:none; border:0; padding:0; }
+.study-bear:not(.dragging) { right:0; width:clamp(58px, calc(50vw - 590px), 88px); }
+.study-bear.left:not(.dragging) { right:auto; }
+.study-bear.quiet:not(.dragging) { width:36px; opacity:.65; }
+.bear-pet span { scale:var(--direction,1) 1; }
+.study-bear aside { max-width:calc(50vw + 12px); }
+.study-bear.dragging { width:clamp(58px, calc(50vw - 590px), 88px); }
+.bear-pet:is([data-pose="walk"],[data-pose="rest"]) span {
+  background-image:url('./companion-assets/companion/bear-walk.gif');
+  background-position:22.727% 11%;
+  clip-path:inset(3% 0 13%);
+  animation:none;
+}
+.bear-pet[data-pose="rest"] span { background-position-x:76%; }
+@keyframes bear-breathe { 50% { transform:translateY(-3px) } }
+@media(max-width:700px){ .study-bear {width:72px;right:8px} }
+
+/* From Uiverse.io by Praashoo7 - https://uiverse.io/Praashoo7/quick-fish-43
+MIT License, Copyright (c) Praashoo7 (Prashant) */
+.site-footer .project-links {
+  display:grid;grid-template-columns:repeat(2,90px);gap:8px;width:fit-content;margin:20px 0 8px;
+}
+.site-footer .project-links a {
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;
+  height:90px;box-sizing:border-box;background:#191b1e;color:#edf0ed;
+  border:1px solid #383c40;--petal:var(--lime,#e5ff68);--icon:var(--petal);
+  font:600 12px/16px system-ui;text-decoration:none;
+  transition:transform .2s ease-in-out,background .2s,color .2s;
+}
+.site-footer .project-links a:is(:nth-child(2),:nth-child(3)){--petal:#9fe3d9}
+.project-links a:nth-child(1){border-radius:90px 5px 5px;padding:16px 0 0 16px}
+.project-links a:nth-child(2){border-radius:5px 90px 5px 5px;padding:16px 16px 0 0}
+.project-links a:nth-child(3){border-radius:5px 5px 5px 90px;padding:0 0 16px 16px}
+.project-links a:nth-child(4){border-radius:5px 5px 90px;padding:0 16px 16px 0}
+.site-footer .project-links svg{color:var(--icon);transition:color .2s}
+.site-footer .project-links svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.site-footer .project-links .project-github{stroke:none;fill:currentColor}
+.site-footer .project-links a:is(:hover,:focus-visible,:active){background:var(--petal);border-color:var(--petal);color:#111612;--icon:currentColor;transform:scale(1.1)}
+@media(prefers-reduced-motion:reduce){.site-footer .project-links a{transition:none}}
+@media(prefers-reduced-motion:reduce){ .bear-pet span {animation:none} }

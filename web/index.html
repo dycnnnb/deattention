@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#edf3f5">
+  <meta name="description" content="DeAttention 跨视频视觉注意连续性研究工作台">
+  <title>DeAttention — 眼动工作台</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="nav-shell">
+      <a class="brand" href="#studio" aria-label="DeAttention 眼动工作台">
+        <img src="./mark.svg" alt="" width="36" height="36">
+        <span>DeAttention<small>VISUAL ATTENTION LAB</small></span>
+      </a>
+      <nav class="site-nav" aria-label="网站导航">
+        <a class="nav-link" href="#studio" aria-current="page">工作台</a>
+        <a class="nav-link" href="#research">研究项目</a>
+      </nav>
+      <span class="model-chip"><i></i> DeepGaze IIE</span>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section id="studio" aria-labelledby="studio-title">
+      <header class="page-heading">
+        <div>
+          <div class="eyebrow"><span></span> DEATTENTION <b>/</b> STUDIO</div>
+          <h1 id="studio-title">眼动工作台</h1>
+          <p>跨视频视觉注意连续性研究</p>
+        </div>
+        <div class="segmented view-switch" aria-label="画面模式">
+          <button type="button" id="single" aria-pressed="true"><span data-icon="square"></span>单画面</button>
+          <button type="button" id="compare" aria-pressed="false"><span data-icon="columns"></span>并排对比</button>
+        </div>
+      </header>
+
+      <div class="workbench" id="workbench">
+        <aside class="glass library" aria-labelledby="library-title">
+          <div class="panel-header">
+            <div><span class="panel-kicker">COLLECTION</span><h2 id="library-title">样本库</h2></div>
+            <span id="clip-count" class="counter">12</span>
+          </div>
+          <label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="搜索片段编号" aria-label="搜索片段编号" autocomplete="off"></label>
+          <div class="segmented slot-switch" id="slot-switch" aria-label="样本选择目标" hidden>
+            <button type="button" data-target="a" aria-pressed="true">选择 A</button>
+            <button type="button" data-target="b" aria-pressed="false">选择 B</button>
+          </div>
+          <div class="clip-list" id="clip-list" aria-label="视频样本"></div>
+          <div class="library-footer"><span data-icon="database"></span> 清华 ShortVideo <b>·</b> 研究样本</div>
+        </aside>
+
+        <section class="glass player" id="player" aria-label="样本播放器">
+          <header class="player-header">
+            <div class="player-title"><span data-icon="scan"></span><h2 id="active-title">片段 01</h2></div>
+            <div class="player-badges"><span class="gaze-tag"><i></i>预测注视</span></div>
+          </header>
+          <div class="stage" id="stage">
+            <div class="lane" id="lane-a">
+              <span class="lane-label" id="label-a">A</span>
+              <video id="video-a" playsinline muted preload="auto" aria-label="主画面：预测注视视频"></video>
+              <div class="media-status" id="status-a" role="status" hidden></div>
+            </div>
+            <div class="lane" id="lane-b" hidden>
+              <span class="lane-label" id="label-b">B</span>
+              <video id="video-b" playsinline muted preload="metadata" aria-label="对照画面：预测注视视频"></video>
+              <div class="media-status" id="status-b" role="status" hidden></div>
+            </div>
+            <button type="button" class="stage-play" id="stage-play" aria-label="播放" title="播放"><span data-icon="play"></span></button>
+          </div>
+          <div class="transport">
+            <label class="scrubber"><span class="sr-only">播放进度</span><input id="seek" type="range" value="0" min="0" max="1" step="0.01" disabled></label>
+            <div class="controls">
+              <div class="control-group">
+                <button type="button" class="icon-button step" id="back" aria-label="上一片段" title="上一片段"><span data-icon="skipBack"></span></button>
+                <button type="button" class="icon-button play-button" id="play" aria-label="播放" title="播放"><span data-icon="play"></span></button>
+                <button type="button" class="icon-button step" id="next" aria-label="下一片段" title="下一片段"><span data-icon="skipForward"></span></button>
+                <span class="timecode"><b id="time-now">0:00</b><span>/</span><span id="time-total">0:00</span></span>
+              </div>
+              <div class="control-group">
+                <button type="button" class="icon-button" id="mute" aria-label="取消静音" title="取消静音"><span data-icon="volumeOff"></span></button>
+                <label class="speed-control" title="播放速度"><span class="sr-only">播放速度</span><select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+                <button type="button" class="icon-button" id="fullscreen" aria-label="进入全屏" title="进入全屏"><span data-icon="maximize"></span></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="glass inspector" aria-labelledby="inspector-title">
+          <div class="panel-header">
+            <div><span class="panel-kicker">INSPECTOR</span><h2 id="inspector-title">样本检查</h2></div>
+            <span class="panel-icon" data-icon="activity"></span>
+          </div>
+          <div class="inspector-body">
+            <div class="model-feature">
+              <span class="model-symbol" data-icon="brain"></span>
+              <div><h3>DeepGaze IIE</h3><p>视觉显著性模型</p></div>
+            </div>
+            <dl class="properties">
+              <div><dt>输出类型</dt><dd>预计算</dd></div>
+              <div><dt>可视化</dt><dd>预测热图 / 注视点</dd></div>
+              <div><dt>素材</dt><dd id="inspector-clip">片段 01</dd></div>
+              <div><dt>视频分辨率</dt><dd id="dimensions">–</dd></div>
+              <div><dt id="duration-name">片段时长</dt><dd id="inspector-duration">–</dd></div>
+            </dl>
+            <div class="data-note"><span class="gaze-dot"></span><div><b>模型预测</b><p>标记来自已处理的视频，不是实测眼动。</p></div></div>
+            <a class="research-link" href="#research">研究问题与边界 <span data-icon="arrowUpRight"></span></a>
+          </div>
+        </aside>
+      </div>
+      <footer class="workspace-footer"><span>DEATTENTION RESEARCH PROJECT</span><span>DeepGaze IIE <b>/</b> ShortVideo</span></footer>
+    </section>
+
+    <section id="research" class="research" aria-labelledby="research-title" hidden>
+      <header class="page-heading">
+        <div><div class="eyebrow"><span></span> DEATTENTION <b>/</b> RESEARCH</div><h1 id="research-title">跨视频眼动连续性</h1><p>Computer Vision × Recommender Systems × Human Attention</p></div>
+        <a class="back-link" href="#studio"><span data-icon="arrowLeft"></span> 返回工作台</a>
+      </header>
+      <div class="research-content">
+        <div class="research-intro"><span class="panel-kicker">RESEARCH QUESTION</span><h2>划到下一条时，视觉焦点怎么接上来？</h2><p>DeAttention 研究相邻短视频的预测注视位置是否接近，以及这种空间衔接能否在单视频特征之外，增量预测观看行为。</p></div>
+        <ol class="research-questions">
+          <li><span>RQ1</span><div><h3>单次转移</h3><p>比较相邻视频开场的预测注视分布，检验它与下一条观看时长的关系。</p></div></li>
+          <li><span>RQ2</span><div><h3>连续观看</h3><p>在固定会话位置，检验最近几次衔接是否有助于预测剩余观看时长。</p></div></li>
+          <li><span>RQ3</span><div><h3>用户可控的推荐</h3><p>只有行为关联稳定时，才在兴趣候选池内测试由用户自主开启的重排序。</p></div></li>
+        </ol>
+        <dl class="research-sources"><div><dt>视觉模型</dt><dd><a href="https://arxiv.org/abs/2105.12441" target="_blank" rel="noopener noreferrer">DeepGaze IIE 论文 <span data-icon="arrowUpRight"></span></a></dd></div><div><dt>样本来源</dt><dd><a href="https://github.com/tsinghua-fib-lab/ShortVideo_dataset" target="_blank" rel="noopener noreferrer">ShortVideo 数据集 <span data-icon="arrowUpRight"></span></a></dd></div></dl>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

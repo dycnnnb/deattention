@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN" data-gaze-endpoint="/api/gaze" data-prediction-endpoint="/api/predictions">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e0e11">
+  <meta name="robots" content="noindex">
+  <title>lab | DeAttention</title>
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css?v=motion5">
+  <link rel="stylesheet" href="./studio.css?v=motion5">
+  <script src="../navigation.js?v=motion5" defer></script>
+  <script type="module" src="../models.shell.js"></script>
+  <script type="module" src="./studio.js"></script>
+<link rel="stylesheet" href="../companion.css">
+<script src="../companion.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#experiment">跳到实验区</a>
+  <header class="masthead studio-header">
+    <div class="shell">
+      <a class="brand" href="../"><img src="../mark.svg" alt="" width="27" height="27">DeAttention</a>
+      <a class="text-link" href="../#demo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7m7 7H5"/></svg>研究样本</a>
+    </div>
+  </header>
+  <main id="experiment" class="shell studio">
+    <div class="studio-heading">
+      <div><p class="eyebrow"><i></i> DEATTENTION</p><h1>lab</h1></div>
+      <div class="studio-state"><span id="capture-state" role="status">摄像头未开启</span></div>
+    </div>
+    <div class="studio-grid">
+      <section class="studio-workspace" aria-label="注视画面">
+        <div class="studio-toolbar">
+          <div class="studio-file">
+            <label for="media-input" class="studio-file-label" title="选择素材">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 2v7h7"/></svg>
+              <strong id="file-name">未选择文件</strong>
+            </label>
+            <button type="button" class="studio-button studio-icon studio-remove-file" id="remove-media" aria-label="移除本机素材" title="移除本机素材" hidden><svg aria-hidden="true" viewBox="0 0 448 512"><path d="M135.2 17.7L128 32H32C14.3 32 0 46.3 0 64S14.3 96 32 96H416c17.7 0 32-14.3 32-32s-14.3-32-32-32H320l-7.2-14.3C307.4 6.8 296.3 0 284.2 0H163.8c-12.1 0-23.2 6.8-28.6 17.7zM416 128H32L53.2 467c1.6 25.3 22.6 45 47.9 45H346.9c25.3 0 46.3-19.7 47.9-45L416 128z"/></svg></button>
+          </div>
+          <fieldset class="studio-modes">
+            <legend class="visually-hidden">叠加模式</legend>
+            <label><input type="radio" name="overlay" value="point" checked><span>注视点</span></label>
+            <label><input type="radio" name="overlay" value="heat"><span>热图</span></label>
+            <label><input type="radio" name="overlay" value="model"><span>模型</span></label>
+          </fieldset>
+        </div>
+        <div class="studio-stage" id="stage">
+          <div id="studio-pattern" class="studio-pattern" aria-hidden="true"></div>
+          <div class="studio-empty" id="empty-state">
+            <label for="media-input" class="studio-drop-box">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10V9a5 5 0 0 1 10 0v1a4 4 0 0 1 2 7.5M7 10a4 4 0 0 0-2 7.5M7 10c.4 0 .9.1 1.25.2M12 21v-9m0 0 3 3m-3-3-3 3"/></svg>
+              <strong>选择图片或视频</strong>
+              <span>JPG、PNG、WebP、MP4、WebM</span>
+            </label>
+            <label for="media-input" class="studio-upload-footer">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 2v7h7"/></svg>
+              <span>浏览文件</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+            </label>
+          </div>
+          <div class="studio-media" id="media-frame" hidden>
+            <img id="stimulus-image" alt="用户选择的实验图片" hidden>
+            <video id="stimulus-video" muted playsinline preload="metadata" hidden></video>
+            <canvas id="gaze-overlay" aria-hidden="true"></canvas>
+          </div>
+          <div class="prediction-loading" id="prediction-loading" aria-hidden="true" hidden>
+            <!-- From Uiverse.io by andrew-manzyk - https://uiverse.io/andrew-manzyk/smart-ladybug-8
+            MIT License, Copyright (c) andrew-manzyk (Andrew Manzyk) -->
+            <div class="lab-cloud">
+              <svg id="lab-cloud" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+                <defs>
+                  <filter id="lab-roundness">
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="1.5"></feGaussianBlur>
+                    <feColorMatrix
+                      values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -10"
+                    ></feColorMatrix>
+                  </filter>
+                  <mask id="lab-shapes">
+                    <g fill="white">
+                      <polygon points="50 37.5 80 75 20 75 50 37.5"></polygon>
+                      <circle cx="20" cy="60" r="15"></circle>
+                      <circle cx="80" cy="60" r="15"></circle>
+                      <g>
+                        <circle cx="20" cy="60" r="15"></circle>
+                        <circle cx="20" cy="60" r="15"></circle>
+                        <circle cx="20" cy="60" r="15"></circle>
+                      </g>
+                    </g>
+                  </mask>
+                  <mask id="lab-clipping" clipPathUnits="userSpaceOnUse">
+                    <g id="lab-lines" filter="url(#lab-roundness)">
+                      <g mask="url(#lab-shapes)" stroke="white">
+                        <line x1="-50" y1="-40" x2="150" y2="-40"></line>
+                        <line x1="-50" y1="-31" x2="150" y2="-31"></line>
+                        <line x1="-50" y1="-22" x2="150" y2="-22"></line>
+                        <line x1="-50" y1="-13" x2="150" y2="-13"></line>
+                        <line x1="-50" y1="-4" x2="150" y2="-4"></line>
+                        <line x1="-50" y1="5" x2="150" y2="5"></line>
+                        <line x1="-50" y1="14" x2="150" y2="14"></line>
+                        <line x1="-50" y1="23" x2="150" y2="23"></line>
+                        <line x1="-50" y1="32" x2="150" y2="32"></line>
+                        <line x1="-50" y1="41" x2="150" y2="41"></line>
+                        <line x1="-50" y1="50" x2="150" y2="50"></line>
+                        <line x1="-50" y1="59" x2="150" y2="59"></line>
+                        <line x1="-50" y1="68" x2="150" y2="68"></line>
+                        <line x1="-50" y1="77" x2="150" y2="77"></line>
+                        <line x1="-50" y1="86" x2="150" y2="86"></line>
+                        <line x1="-50" y1="95" x2="150" y2="95"></line>
+                        <line x1="-50" y1="104" x2="150" y2="104"></line>
+                        <line x1="-50" y1="113" x2="150" y2="113"></line>
+                        <line x1="-50" y1="122" x2="150" y2="122"></line>
+                        <line x1="-50" y1="131" x2="150" y2="131"></line>
+                        <line x1="-50" y1="140" x2="150" y2="140"></line>
+                      </g>
+                    </g>
+                  </mask>
+                </defs>
+                <rect
+                  x="0"
+                  y="0"
+                  width="100"
+                  height="100"
+                  rx="0"
+                  ry="0"
+                  mask="url(#lab-clipping)"
+                ></rect>
+                <g>
+                  <path
+                    d="M33.52,68.12 C35.02,62.8 39.03,58.52 44.24,56.69 C49.26,54.93 54.68,55.61 59.04,58.4 C59.04,58.4 56.24,60.53 56.24,60.53 C55.45,61.13 55.68,62.37 56.63,62.64 C56.63,62.64 67.21,65.66 67.21,65.66 C67.98,65.88 68.75,65.3 68.74,64.5 C68.74,64.5 68.68,53.5 68.68,53.5 C68.67,52.51 67.54,51.95 66.75,52.55 C66.75,52.55 64.04,54.61 64.04,54.61 C57.88,49.79 49.73,48.4 42.25,51.03 C35.2,53.51 29.78,59.29 27.74,66.49 C27.29,68.08 28.22,69.74 29.81,70.19 C30.09,70.27 30.36,70.31 30.63,70.31 C31.94,70.31 33.14,69.44 33.52,68.12Z"
+                  ></path>
+                  <path
+                    d="M69.95,74.85 C68.35,74.4 66.7,75.32 66.25,76.92 C64.74,82.24 60.73,86.51 55.52,88.35 C50.51,90.11 45.09,89.43 40.73,86.63 C40.73,86.63 43.53,84.51 43.53,84.51 C44.31,83.91 44.08,82.67 43.13,82.4 C43.13,82.4 32.55,79.38 32.55,79.38 C31.78,79.16 31.02,79.74 31.02,80.54 C31.02,80.54 31.09,91.54 31.09,91.54 C31.09,92.53 32.22,93.09 33.01,92.49 C33.01,92.49 35.72,90.43 35.72,90.43 C39.81,93.63 44.77,95.32 49.84,95.32 C52.41,95.32 55,94.89 57.51,94.01 C64.56,91.53 69.99,85.75 72.02,78.55 C72.47,76.95 71.54,75.3 69.95,74.85Z"
+                  ></path>
+                </g>
+              </svg>
+            </div>
+            <div class="lab-transfer">
+              <label>上传进度 <output>0%</output><progress max="100" value="0"></progress></label>
+            </div>
+            <div class="prediction-loader">
+              <span>G</span><span>e</span><span>n</span><span>e</span><span>r</span><span>a</span><span>t</span><span>i</span><span>n</span><span>g</span>
+              <div class="prediction-loader-ring"></div>
+            </div>
+          </div>
+        </div>
+        <div class="studio-transport" id="video-controls" aria-label="视频控制" hidden>
+          <button type="button" class="studio-button studio-icon" id="video-toggle" aria-label="播放视频" title="播放视频"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7V5z"/><path d="M9 6v12m6-12v12" hidden/></svg></button>
+          <input id="video-seek" type="range" min="0" max="1" value="0" step=".01" aria-label="视频进度">
+          <span id="video-time">0:00 / 0:00</span>
+        </div>
+        <div class="studio-readout">
+          <span id="delivery-state" role="status">服务器尚未接收</span>
+          <output id="received-count" aria-label="服务器已接收的点数" aria-live="off">0 个已确认注视点</output>
+        </div>
+        <div class="studio-readout prediction-readout" hidden>
+          <span id="model-readout" aria-hidden="true"></span>
+          <button id="retry-prediction" class="studio-button" type="button" hidden>重试载入</button>
+        </div>
+      </section>
+      <aside class="studio-controls" aria-labelledby="controls-title">
+        <h2 id="controls-title">采集控制</h2>
+        <div class="studio-camera" id="camera-view" hidden>
+          <video id="camera-preview" muted playsinline aria-label="仅本机可见的摄像头预览"></video>
+          <span>本机预览</span>
+        </div>
+        <label class="studio-consent">
+          <input id="camera-consent" type="checkbox" aria-describedby="data-note">
+          <svg class="studio-consent-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M0 16V56A8 8 90 0 0 8 64H56A8 8 90 0 0 64 56V8A8 8 90 0 0 56 0H8A8 8 90 0 0 0 8V16L32 48 64 16V8A8 8 90 0 0 56 0H8A8 8 90 0 0 0 8V56A8 8 90 0 0 8 64H56A8 8 90 0 0 64 56V16" pathLength="575.0541381835938"/></svg>
+          <span>我同意在本次实验中开启摄像头，并将注视坐标发送到 DeAttention 服务器。</span>
+        </label>
+        <button class="studio-button studio-camera-kit" id="camera-open" type="button" disabled>
+          <svg viewBox="0 0 256 256" class="studio-meet-icon" aria-hidden="true">
+            <defs>
+              <linearGradient id="studio-meet-top"><stop stop-color="#ea4335"/><stop offset="1" stop-color="#fbbc04"/></linearGradient>
+              <linearGradient id="studio-meet-right" x2="0" y2="1"><stop stop-color="#fbbc04"/><stop offset="1" stop-color="#34a853"/></linearGradient>
+              <linearGradient id="studio-meet-bottom" x1="1" x2="0"><stop stop-color="#34a853"/><stop offset="1" stop-color="#4285f4"/></linearGradient>
+              <linearGradient id="studio-meet-left" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#4285f4"/><stop offset="1" stop-color="#ea4335"/></linearGradient>
+            </defs>
+            <g stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M64 60H166A24 24 0 0 1 190 84" stroke="url(#studio-meet-top)"/>
+              <path d="M190 84V100L240 70V186L190 156V172A24 24 0 0 1 166 196" stroke="url(#studio-meet-right)"/>
+              <path d="M166 196H64A24 24 0 0 1 40 172" stroke="url(#studio-meet-bottom)"/>
+              <path d="M40 172V84A24 24 0 0 1 64 60" stroke="url(#studio-meet-left)"/>
+            </g>
+          </svg>
+          开启摄像头
+        </button>
+        <button class="studio-button" id="camera-stop" type="button" hidden>关闭摄像头</button>
+        <button class="studio-button" id="calibrate" type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg><span>自动九点校准</span></button>
+        <div class="calibration-report" id="calibration-report" role="status" hidden>
+          <strong id="calibration-verdict"></strong>
+          <span id="calibration-error"></span>
+        </div>
+        <button class="studio-button" id="recenter" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/><circle cx="12" cy="12" r="2"/></svg>快速校正</button>
+        <button class="studio-button studio-button-accent" id="capture" type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/></svg><span>开始采集</span></button>
+        <button class="studio-button studio-clear" id="clear-results" type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m5 4v6m4-6v6"/></svg>清空结果</button>
+        <p class="studio-message" id="studio-message" role="status"></p>
+        <p class="studio-note" id="data-note">摄像头画面、注视点和热图在本机处理。开始采集后也会回传相对注视坐标和视频进度，服务器不留存实时采集记录。切出页面会关闭摄像头。</p>
+        <section class="studio-model" aria-labelledby="model-controls-title">
+          <h2 id="model-controls-title">DeepGaze IIE</h2>
+          <label class="studio-consent">
+            <input id="upload-consent" type="checkbox" aria-describedby="upload-note">
+            <svg class="studio-consent-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M0 16V56A8 8 90 0 0 8 64H56A8 8 90 0 0 64 56V8A8 8 90 0 0 56 0H8A8 8 90 0 0 0 8V16L32 48 64 16V8A8 8 90 0 0 56 0H8A8 8 90 0 0 0 8V56A8 8 90 0 0 8 64H56A8 8 90 0 0 64 56V16" pathLength="575.0541381835938"/></svg>
+            <span>我同意发送所选素材原件，用于模型预测。</span>
+          </label>
+          <p id="upload-note" class="studio-note">原件与预测结果私有保存 7 天，可随时删除。单个文件不超过 80 MB，视频逐帧预测（最多 3600 帧）。原件不转码；必要时生成兼容播放副本。不上传摄像头画面。</p>
+          <button class="studio-button studio-button-accent" type="button" id="upload-model" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg>上传原件并预测</button>
+          <p class="studio-message" id="prediction-status" role="status"></p>
+          <button class="studio-button" type="button" id="download-upload" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg>下载服务器原件</button>
+          <button class="studio-button studio-clear" type="button" id="delete-upload" hidden>删除服务器副本</button>
+        </section>
+      </aside>
+    </div>
+    <input class="visually-hidden" id="media-input" type="file" aria-label="选择图片或视频" accept="image/jpeg,image/png,image/webp,image/avif,image/gif,image/bmp,video/mp4,video/webm,video/quicktime,video/x-matroska,video/x-msvideo,video/mpeg,video/mp2t,video/x-flv,video/x-ms-wmv,video/ogg,.m4v,.mov,.mkv,.avi,.mpg,.mpeg,.ts,.mts,.m2ts,.3gp,.flv,.wmv,.asf,.ogv">
+    <noscript><p>lab 需要启用 JavaScript。</p></noscript>
+  </main>
+  <dialog class="calibration-screen" id="calibration-screen" aria-labelledby="calibration-title" aria-describedby="calibration-hint" autofocus>
+    <header>
+      <div class="calibration-heading" role="status">
+        <strong id="calibration-title">自动九点校准</strong>
+        <span id="calibration-count"></span>
+      </div>
+      <button type="button" id="calibration-cancel" class="studio-button studio-clear">取消</button>
+    </header>
+    <div id="calibration-target" class="calibration-target" aria-hidden="true" hidden></div>
+    <footer>
+      <p id="calibration-hint" role="status"></p>
+      <div class="calibration-steps" id="calibration-steps" aria-hidden="true"></div>
+    </footer>
+  </dialog>
+</body>
+</html>

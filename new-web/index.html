@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="zh-CN" data-samples="enabled" data-media-base="../web/media/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e0e11">
+  <meta name="description" content="DeAttention 用离线观看日志研究短视频会话中的连续划走、同类内容疲劳和退出前兆，探索让用户自主结束观看的平滑退出方式。">
+  <title>DeAttention | 短视频平滑退出研究</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./site.css">
+  <link rel="stylesheet" href="./source-ui.css?v=motion5">
+  <script src="./navigation.js?v=motion5" defer></script>
+  <script src="./site.js?v=motion5" defer></script>
+  <link rel="stylesheet" href="./companion.css">
+  <script src="./companion.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="masthead">
+    <div class="shell topbar">
+      <a class="brand" href="#top"><img src="./mark.svg" alt="" width="25" height="25">DeAttention</a>
+      <nav class="main-nav" aria-label="主要导航">
+        <a href="#demo">眼动互动</a><a href="#motivation">项目初衷</a><a href="#shares">同学分享</a><a href="#research">会话研究</a><a href="./models.html">模型介绍</a><a href="./studio/">眼动实验室</a><a href="./simulator/">短视频模拟</a>
+      </nav>
+      <a class="nav-archive" href="#archive"><span>资料库</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="project-title">
+      <div class="hero-art" aria-hidden="true"></div>
+      <div class="shell hero-body">
+        <div class="hero-copy">
+          <p class="eyebrow"><i></i> SHORT-VIDEO EXIT RESEARCH</p>
+          <h1 id="project-title"><span class="project-wordmark">DeAttention</span></h1>
+          <div class="hero-subtitle">
+            <p class="visually-hidden">短视频平滑退出研究</p>
+            <span class="hero-topic" aria-hidden="true">
+              <span>短视频</span>
+              <span class="hero-word-window">
+                <span class="hero-word">平滑退出</span>
+                <span class="hero-word">划走惯性</span>
+                <span class="hero-word">内容疲劳</span>
+                <span class="hero-word">退出前兆</span>
+                <span class="hero-word">平滑退出</span>
+              </span>
+            </span>
+          </div>
+          <p class="hero-intro">已经想停了，为什么手指还在往上划？我们在短视频里试着找回自然的停止点：先定观看时长，连续快划时放慢切换，最后一条播完停下来，由你决定是否继续。</p>
+          <div class="hero-actions">
+            <a class="c-button c-button--gooey" href="#motivation">项目初衷<div class="c-button__blobs" aria-hidden="true"><div></div><div></div><div></div></div></a>
+            <a class="text-link" href="#research">看阶段发现<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14m-7-7 7 7 7-7"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band demo" id="demo" aria-labelledby="demo-title">
+      <div class="shell">
+        <div class="section-top"><div><p class="eyebrow">01 / GAZE INTERACTION</p><h2 id="demo-title"><span>眼动互动</span></h2></div><span class="section-mark" id="demo-status" role="status">10 / 预测注视样本</span></div>
+        <div class="gaze-public-note"><p>公开版暂不提供研究视频样本。</p><a class="text-link" href="#research">查看研究方法 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a></div>
+        <div class="gaze-orbit" aria-label="研究样本转盘">
+          <div class="gaze-deck" style="--quantity: 10;">
+            <article class="gaze-card" data-sample="1" style="--index: 0;"><div class="gaze-card-media">
+              <button class="gaze-cover" type="button" data-clip="1" aria-label="样本 01" aria-pressed="false" aria-controls="demo-playback" tabindex="-1">
+                <img data-poster="poster-1.webp" alt="" width="378" height="672" decoding="async">
+                <span class="gaze-reflection" aria-hidden="true"></span><span class="gaze-plate"><small>SAMPLE</small><strong>01</strong></span>
+              </button>
+            </div></article>
+            <article class="gaze-card" data-sample="2" style="--index: 1;"><div class="gaze-card-media">
+              <button class="gaze-cover" type="button" data-clip="2" aria-label="样本 02" aria-pressed="false" aria-controls="demo-playback" tabindex="-1">
+                <img data-poster="poster-2.webp" alt="" width="378" height="672" decoding="async">
+                <span class="gaze-reflection" aria-hidden="true"></span><span class="gaze-plate"><small>SAMPLE</small><strong>02</strong></span>
+              </button>
+            </div></article>
+            <article class="gaze-card" data-sample="3" style="--index: 2;"><div class="gaze-card-media">
+              <button class="gaze-cover" type="button" data-clip="3" aria-label="样本 03" aria-pressed="false" aria-controls="demo-playback" tabindex="-1">
+                <img data-poster="poster-3.webp" alt="" width="378" height="672" decoding="async">
+                <span class="gaze-reflection" aria-hidden="true"></span><span class="gaze-plate"><small>SAMPLE</small><strong>03</strong></span>
+              </button>
+            </div></article>
+            <article class="gaze-card" data-sample="4" style="--index: 3;"><div class="gaze-card-media">
+              <button class="gaze-cover" type="button" data-clip="4" aria-label="样本 04" aria-pressed="false" aria-controls="demo-playback" tabindex="-1">
+                <img data-poster="poster-4.webp" alt="" width="378" height="672" decoding="async">
+                <span class="gaze-reflection" aria-hidden="true"></span><span class="gaze-plate"><small>SAMPLE</small><strong>04</strong></span>
+              </button>
+            </div></article>
+            <article class="gaze-card" data-sample="5" style="--index: 4;"><div class="gaze-card-media">
+              <button class="gaze-cover" type="button" data-clip="5" aria-label="样本 05" aria-pressed="false" aria-controls="demo-playback" tabindex="-1">
+                <img data-poster="poster-5.webp" alt="" width="378" height="672" decoding="async">
+                <span class="gaze-reflection" aria-hidden="true"></span><span class="gaze-plate"><small>SAMPLE</small><strong>05</strong></span>
+              </button>
+            </div></article>
+            <article class="gaze-card" data-sample="6" style="--index: 5;"><div class="gaze-card-media">
+              <button class="gaze-cover" type="button" data-clip="6" aria-label="样本 06" aria-pressed="false" aria-controls="demo-playback" tabindex="-1">
+                <img data-poster="poster-6.webp" alt="" width="378" height="672" decoding="async">
+                <span class="gaze-reflection" aria-hidden="true"></span><span class="gaze-plate"><small>SAMPLE</small><strong>06</strong></span>
+              </button>
+            </div></article>
+            <article class="gaze-card" data-sample="7" style="--index: 6;"><div class="gaze-card-media">
+              <button class="gaze-cover" type="button" data-clip="7" aria-label="样本 07" aria-pressed="false" aria-controls="demo-playback" tabindex="-1">
+                <img data-poster="poster-7.webp" alt="" width="378" height="672" decoding="async">
+                <span class="gaze-reflection" aria-hidden="true"></span><span class="gaze-plate"><small>SAMPLE</small><strong>07</strong></span>
+              </button>
+            </div></article>
+            <article class="gaze-card" data-sample="8" style="--index: 7;"><div class="gaze-card-media">
+              <button class="gaze-cover" type="button" data-clip="8" aria-label="样本 08" aria-pressed="false" aria-controls="demo-playback" tabindex="-1">
+                <img data-poster="poster-8.webp" alt="" width="378" height="672" decoding="async">
+                <span class="gaze-reflection" aria-hidden="true"></span><span class="gaze-plate"><small>SAMPLE</small><strong>08</strong></span>
+              </button>
+            </div></article>
+            <article class="gaze-card" data-sample="9" style="--index: 8;"><div class="gaze-card-media">
+              <button class="gaze-cover" type="button" data-clip="9" aria-label="样本 09" aria-pressed="false" aria-controls="demo-playback" tabindex="-1">
+                <img data-poster="poster-9.webp" alt="" width="378" height="672" decoding="async">
+                <span class="gaze-reflection" aria-hidden="true"></span><span class="gaze-plate"><small>SAMPLE</small><strong>09</strong></span>
+              </button>
+            </div></article>
+            <article class="gaze-card" data-sample="10" style="--index: 9;"><div class="gaze-card-media">
+              <button class="gaze-cover" type="button" data-clip="10" aria-label="样本 10" aria-pressed="false" aria-controls="demo-playback" tabindex="-1">
+                <img data-poster="poster-10.webp" alt="" width="378" height="672" decoding="async">
+                <span class="gaze-reflection" aria-hidden="true"></span><span class="gaze-plate"><small>SAMPLE</small><strong>10</strong></span>
+              </button>
+            </div></article>
+          </div>
+        </div>
+        <div class="orbit-bar" role="group" aria-label="转盘控制">
+          <span aria-hidden="true"></span>
+          <div class="orbit-controls">
+            <button class="demo-icon" id="orbit-prev" type="button" aria-label="上一个样本" title="上一个样本"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+            <button class="demo-icon" id="orbit-toggle" type="button" aria-label="暂停旋转" title="暂停旋转"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6v12m6-12v12"/><path hidden d="m9 5 11 7-11 7V5z"/></svg></button>
+            <button class="demo-icon" id="orbit-next" type="button" aria-label="下一个样本" title="下一个样本"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+          </div>
+          <button class="demo-icon orbit-open" id="orbit-open" type="button" aria-label="打开当前样本" title="打开当前样本"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
+        </div>
+        <div id="demo-playback" class="gaze-playback" hidden>
+            <div class="gaze-stage" id="demo-stage" aria-busy="false">
+              <div class="demo-empty" id="demo-empty" hidden><span id="demo-message" role="alert"></span><button type="button" id="demo-retry">重新读取</button></div>
+              <div class="demo-loading" id="demo-loading" hidden><div class="domino-spinner" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><span>正在读取样本</span></div>
+              <video id="demo-video" preload="none" playsinline muted aria-label="带有预测注视标记的短视频" hidden></video>
+            </div>
+            <div class="demo-tools" aria-label="视频播放控制">
+              <button class="demo-icon" id="demo-play" type="button" disabled aria-label="播放" title="播放"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7V5z"/><path d="M9 6v12m6-12v12" hidden/></svg></button>
+              <input type="range" id="demo-seek" min="0" max="1" step="0.01" value="0" aria-label="视频进度" disabled>
+              <time id="demo-time">0:00 / 0:00</time>
+              <button class="demo-icon" id="demo-reset" type="button" disabled aria-label="清空样本" title="返回封面"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+            </div>
+        </div>
+        <div class="gaze-caption"><a class="lab-sweep" href="./studio/"><span>&nbsp;lab&nbsp;</span><span aria-hidden="true">&nbsp;lab&nbsp;</span></a><a class="text-link" href="#rq-transition">原假设回顾 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a></div>
+        <noscript><p>眼动互动需要启用 JavaScript。</p></noscript>
+      </div>
+    </section>
+
+    <section class="band motivation" id="motivation" aria-labelledby="why-title">
+      <div class="shell">
+        <div class="motivation-heading">
+          <p class="eyebrow">02 / PROJECT MOTIVATION</p><h2 id="why-title"><span>项目初衷</span></h2>
+        </div>
+        <div class="motivation-grid">
+          <div class="motivation-story">
+            <h3 class="editorial-title"><span>从记录生活，<br>到一条接一条</span></h3>
+            <p>短视频让记录和分享变得简单，推荐流又让下一条来得几乎不需要选择。DeAttention 最初想知道：相邻画面的预测注视热区越接近，用户是不是越容易继续看？正式实验没有发现稳定的关系。</p>
+            <blockquote class="motivation-question">想停的时候，怎样才能自然地停下来？</blockquote>
+            <p>我们先用离线观看日志分析连续快划、同类内容连看和退出前的变化，再用模拟器观察：什么时候人已经很少停下来看，却还在往下划？目前模型只显示建议，不改变播放节奏。是否收尾，由观看者自己决定。</p>
+          </div>
+          <div class="history-glass">
+          <div class="history-stepper" aria-labelledby="history-title">
+            <header class="history-stepper-head"><h3 id="history-title">中国短视频发展简史</h3><span>2011–2025</span></header>
+            <ol class="history-steps">
+              <li class="history-step"><button type="button" class="history-select" aria-controls="history-era-1" disabled><span class="history-index" aria-hidden="true">1</span><span class="history-step-label"><strong>从动图工具到短视频社区</strong><time datetime="2011">2011–2013</time></span></button><div class="history-detail" id="history-era-1"><p>2011 年 GIF 快手上线，最初是制作和分享动图的工具；到 2013 年，快手推出短视频社交平台。</p><a href="https://s2-11673.kwimgs.com/kos/nlav11673/csr/2020-report.pdf#page=30">快手发展时间轴</a></div></li>
+              <li class="history-step"><button type="button" class="history-select" aria-controls="history-era-2" disabled><span class="history-index" aria-hidden="true">2</span><span class="history-step-label"><strong>平台扩张，短视频走向大众</strong><time datetime="2016-09">2016–2018</time></span></button><div class="history-detail" id="history-era-2"><p>抖音于 2016 年 9 月在中国上线。截至 2018 年 12 月，中国短视频用户达到 <strong>6.48 亿</strong>，占网民的 78.2%。</p><a href="https://www.bytedance.com/?enter_method=bottom_navigation">字节跳动大事记</a><a href="https://www.cac.gov.cn/2019zt/cnnic43/">CNNIC 第 43 次报告</a></div></li>
+              <li class="history-step"><button type="button" class="history-select" aria-controls="history-era-3" disabled><span class="history-index" aria-hidden="true">3</span><span class="history-step-label"><strong>走出娱乐，进入更多生活场景</strong><time datetime="2020">2020–2021</time></span></button><div class="history-detail" id="history-era-3"><p>截至 2020 年 12 月，短视频用户达 <strong>8.73 亿</strong>。短视频与直播进一步融入电商和旅游，也成为其他应用的内容入口。</p><a href="https://www.cnsa.cn/attach/0/2112271351275360.pdf#page=8">2021 中国网络视听发展研究报告</a></div></li>
+              <li class="history-step"><button type="button" class="history-select" aria-controls="history-era-4" disabled><span class="history-index" aria-hidden="true">4</span><span class="history-step-label"><strong>短视频成为日常媒介</strong><time datetime="2025-12">2025</time></span></button><div class="history-detail" id="history-era-4"><p>截至 2025 年 12 月，中国短视频用户达到 <strong>10.74 亿</strong>，占网民的 <strong>95.4%</strong>。这一数字说明受众规模，不代表观看时长或注意力水平。</p><a href="https://cnnic.cn/NMediaFile/2026/0304/MAIN1772588317069TUXN3827X8.pdf#page=40">CNNIC 第 57 次报告 · 网络视频</a></div></li>
+            </ol>
+            <div class="history-controls" hidden>
+              <button class="history-prev" type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>上一阶段</button>
+              <button class="history-next" type="button">下一阶段<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+            </div>
+            <output class="visually-hidden" id="history-status"></output>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band shares" id="shares" aria-labelledby="shares-title">
+      <div class="shell">
+        <div class="section-top"><div><p class="eyebrow">03 / STUDENT VOICES</p><h2 id="shares-title"><span>同学分享</span></h2></div><span class="section-mark">观看情景</span></div>
+        <div class="voices-grid">
+          <figure class="question-quote voice-card-flat voice-card-amber">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 20v-6c0-5 2-8 7-10v3c-2 1-3 3-3 5h4v8Zm11 0v-6c0-5 2-8 7-10v3c-2 1-3 3-3 5h4v8Z"/></svg>
+            <blockquote>本来想在写作业前休息五分钟。刷完几条才发现，我已经忘了自己是什么时候点开的。</blockquote>
+            <div class="voice-actions">
+              <div class="voice-action-group">
+                <button class="voice-agree" type="button" data-agree-voice="01" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg><span>有同感</span></button>
+                <button class="voice-discuss" type="button" aria-expanded="false">评论</button>
+              </div>
+              <a href="#rq-session">关联研究 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a>
+            </div>
+          </figure>
+          <figure class="question-quote voice-card-flat voice-card-blue">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 20v-6c0-5 2-8 7-10v3c-2 1-3 3-3 5h4v8Zm11 0v-6c0-5 2-8 7-10v3c-2 1-3 3-3 5h4v8Z"/></svg>
+            <blockquote>我刷到有字幕的视频会先看字。下一条突然切到一张脸，我会先抬眼，再决定要不要划走。</blockquote>
+            <div class="voice-actions">
+              <div class="voice-action-group">
+                <button class="voice-agree" type="button" data-agree-voice="02" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg><span>有同感</span></button>
+                <button class="voice-discuss" type="button" aria-expanded="false">评论</button>
+              </div>
+              <a href="#rq-transition">关联研究 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a>
+            </div>
+          </figure>
+          <figure class="question-quote voice-card-flat">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 20v-6c0-5 2-8 7-10v3c-2 1-3 3-3 5h4v8Zm11 0v-6c0-5 2-8 7-10v3c-2 1-3 3-3 5h4v8Z"/></svg>
+            <blockquote>我也会用短视频查一道题。对我来说，找到答案就能停下来，比单看刷了多久更重要。</blockquote>
+            <div class="voice-actions">
+              <div class="voice-action-group">
+                <button class="voice-agree" type="button" data-agree-voice="03" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg><span>有同感</span></button>
+                <button class="voice-discuss" type="button" aria-expanded="false">评论</button>
+              </div>
+              <a href="#rq-exit">关联研究 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a>
+            </div>
+          </figure>
+        </div>
+        <output class="visually-hidden" id="share-feedback"></output>
+      </div>
+    </section>
+
+    <section class="band research" id="research" aria-labelledby="rq-title">
+      <div class="shell research-grid">
+        <div>
+          <p class="eyebrow">04 / SESSION STUDY</p><h2 id="rq-title"><span>会话研究</span></h2>
+          <div class="terminal-wrap"><div class="terminal-card"><div class="align" aria-hidden="true"><span class="red"></span><span class="yellow"></span><span class="green"></span></div><h3>从观看日志到会话</h3><ol><li>按用户和曝光时间整理去重日志</li><li>以 5 分钟间隔切分曝光序列</li><li>分析观看状态，并按用户隔离评估</li></ol></div></div>
+          <article class="study-origin" id="rq-transition">
+            <p class="eyebrow">EARLY HYPOTHESIS</p>
+            <h3>为什么不再以视觉衔接为主线？</h3>
+            <p>如果两条视频的首帧注视热区越重叠，人就越愿意继续看，那么从低重叠组到高重叠组，继续看率应该逐步升高。</p>
+            <figure class="overlap-study">
+              <figcaption>下一条看超过 3 秒的比例</figcaption>
+              <small>3,517 对相邻视频 · 曝光间隔 ≤ 60 秒</small>
+              <img src="./overlap.png" width="1320" alt="从低到高重叠组，DeepGaze IIE 继续看率为 74.6%、71.7%、74.5%；UNISAL 为 73.2%、73.7%、73.8%。">
+              <small>来源：DeAttention 正式实验报告 · 2026-12-12 · RQ1 修正版</small>
+            </figure>
+            <p>DeepGaze IIE 的高、低组只差 0.1 个百分点，中间组反而最低。UNISAL 的高、低组也只差 0.6 个百分点。换用 6 秒观看标准和不同曝光间隔后，仍未发现稳定关系。</p>
+            <p>这次比较用的是模型预测，并非真实眼动。我们因此转向研究一段时间内的观看行为，寻找适合平滑退出的时机。</p>
+          </article>
+        </div>
+        <div class="rq-list">
+          <article id="rq-session"><p class="eyebrow">01 / SESSION SIZE</p><h3>一次会话有多长？</h3><p>从清华 ShortVideo 的 <strong>1,019,568 条去重曝光记录</strong>（10,000 名用户）划分出 300,730 段序列，平均每段 3.39 条。相邻曝光间隔减去上一条观看时长，超过 300 秒就另起一段。</p></article>
+          <article id="rq-memory"><p class="eyebrow">02 / MEMORY</p><h3>观看状态会延续几条？</h3><p>在同一用户内比较，先前一条是否看过 3 秒，与后续第 1 到第 5 条是否看过 3 秒均有关联；这也可能部分反映整段内容是否对胃口。</p></article>
+          <article id="rq-inertia"><p class="eyebrow">03 / SKIP STREAKS</p><h3>连续划走之后，还会继续看吗？</h3><p>把观看不超过 3 秒记作「秒划」。连续秒划从 1 条增至 6 条及以上，下一条看过 3 秒的比例从 <strong>65.4% 降到 16.4%</strong>。</p></article>
+          <article id="rq-ranking"><p class="eyebrow">04 / CATEGORY SATIATION</p><h3>同类内容连看几条后，观看率会下降？</h3><p>按二级主类目统计，缺失时回退到一级。连续同类第 2 条的有效观看率为 <strong>72.9%</strong>，第 3 条为 70.5%，第 6 条及以上为 <strong>62.1%</strong>。最后一组只有 203 条记录，不能据此设定个人阈值。</p></article>
+          <article id="rq-exit"><p class="eyebrow">05 / EXIT SIGNALS</p><h3>停下来之前，行为会变吗？</h3><p>在至少 10 条曝光的长序列里，末条继续看率比各用户自身基线低 <strong>6.06 个百分点</strong>，倒数第 2 条低 <strong>2.51 个百分点</strong>。这是候选信号，不代表系统已识别退出意图。</p></article>
+        </div>
+        <div class="model-reserve" id="attention-model">
+          <div class="model-reserve-copy">
+            <p class="eyebrow">OFFLINE MODEL / NEXT STEPS</p>
+            <h3>预测继续观看，不等于知道你想停</h3>
+            <p id="gbdt-study">v4.3 用 44 项特征分别预测两件事：本条视频会不会看超过 3 秒，以及同一会话里还会不会出现至少 5 条视频。两项离线 AUC 分别为 0.7329 和 0.6800。</p>
+            <p>在留出测试中，约 33% 的预测样本落在低观看、高持续这一组。它们后面平均还有 16.2 条曝光，其他三组为 4.7 至 9.4 条。这一组自然结束的比例最低，为 9.8%。这可能是惯性滑动的信号，不能证明用户想停却停不下来。</p>
+            <small>来源：DeAttention v4.3 双模型离线报告 · 2026-12-30</small>
+            <p><a class="text-link" href="./models.html#demo">查看预测公式与评估方法 ↗</a></p>
+          </div>
+          <article class="model-slot" aria-labelledby="model-slot-title">
+            <header class="model-slot-heading">
+              <span aria-hidden="true">XGBoost + MLP</span>
+              <h4 id="model-slot-title">v4.3 双模型</h4>
+            </header>
+            <div class="model-slot-preview">
+              <div class="model-slot-visual" aria-hidden="true">
+                <span class="model-chip"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v2m6-2v2M9 20v2m6-2v2M2 9h2m-2 6h2m16-6h2m-2 6h2"/></svg></span>
+              </div>
+              <dl id="model-slot-details" class="model-slot-details">
+                <div><dt>输入特征</dt><dd>44 项</dd></div>
+                <div><dt>观看 AUC</dt><dd>0.7329</dd></div>
+                <div><dt>持续 AUC</dt><dd>0.6800</dd></div>
+              </dl>
+            </div>
+            <footer class="model-slot-footer">
+              <span class="model-state"><i></i>影子验证中</span>
+              <button type="button" class="model-details-toggle" id="model-details-toggle" aria-controls="model-slot-details" aria-pressed="false" title="固定显示模型详情" aria-label="固定显示模型详情"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band archive" id="archive" aria-labelledby="archive-title">
+      <div class="shell">
+        <div class="section-top"><div><p class="eyebrow">05 / RESEARCH ARCHIVE</p><h2 id="archive-title"><span>研究资料库</span></h2></div></div>
+        <details class="archive-folder">
+          <summary>
+            <span class="folder-art" aria-hidden="true">
+              <svg class="folder-back" viewBox="0 0 50 40"><path fill="#3b4a28" stroke="none" d="M0 4a4 4 0 0 1 4-4h12.524a4 4 0 0 1 3.05 1.467l2.852 3.598a4 4 0 0 0 3.05 1.468H46a4 4 0 0 1 4 4V36a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4Z"/></svg>
+              <span class="folder-sheet"><i></i></span><span class="folder-sheet"><i></i></span><span class="folder-sheet"><i></i></span><span class="folder-sheet"><i></i></span>
+              <span class="folder-front"><i></i><b>17</b></span>
+            </span>
+            <span class="folder-summary"><strong>研究资料夹</strong><small>最新进展、实验结果、模型与论文文献</small></span>
+            <svg class="folder-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="folder-contents">
+            <label class="folder-search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input id="archive-search" type="search" placeholder="搜索研究资料" aria-label="搜索研究资料" autocomplete="off"></label>
+            <div class="archive-grid" id="archive-list">
+              <a href="./models.html#policy"><span>01</span><div class="archive-entry"><strong>v4.3 双模型与四状态</strong><small>2026-12-30 · 四象限验证与惯性滑动候选信号</small></div></a>
+              <a href="#rq-transition"><span>02</span><div class="archive-entry"><strong>从视觉衔接到平滑退出</strong><small>首帧重叠度实验 · 3,517 对相邻视频折线图</small></div></a>
+              <a href="https://drive.google.com/drive/folders/1_bH2LpEuh1pNOzzTs1RImCt74ZG1TGw8"><span>03</span><div class="archive-entry"><strong>DeAttention 研究方案</strong><small>项目说明 · 数据许可与验证路线</small></div></a>
+              <a href="https://drive.google.com/drive/folders/1mNGl1zj11UDi6DK5hc4gi-Eek94JtY5C"><span>04</span><div class="archive-entry"><strong>正式实验与会话分析报告</strong><small>自研成果 · 2026 年 12 月实验</small></div></a>
+              <a href="https://drive.google.com/file/d/1XIhLvm09le-4_2p0IckLsA_2oMSkm6ah/view?usp=drivesdk"><span>05</span><div class="archive-entry"><strong>会话分析实验图表</strong><small>研究结果 · 可视化</small></div></a>
+              <a href="https://drive.google.com/drive/folders/13GGmrlm6auWtEXis7wmzSjQ8c8hz5DNA"><span>06</span><div class="archive-entry"><strong>推荐模型研究资料</strong><small>自研模型 · 方法与实现</small></div></a>
+              <a href="https://docs.google.com/document/d/1EcbLpjPnxgSezaUEWAeiv7Wlp1CbY6C8S1ogEkl8a8Y/edit?usp=drivesdk"><span>07</span><div class="archive-entry"><strong>文献索引与阅读路线</strong><small>研究综述 · 文献目录</small></div></a>
+              <a href="https://arxiv.org/abs/2105.12441"><span>08</span><div class="archive-entry"><strong>DeepGaze IIE</strong><small>视觉注意预测 · 论文原文</small></div></a>
+              <a href="https://drive.google.com/drive/folders/1-A5tAaJvZKpL2xFG1xfYgfo6FezlOAWF"><span>09</span><div class="archive-entry"><strong>动态视觉注意预测论文</strong><small>UniSal / ViNet / TASED</small></div></a>
+              <a href="https://drive.google.com/drive/folders/1tatoOV4ZAK8iZ917I4_W-ldUnftkqUfs"><span>10</span><div class="archive-entry"><strong>眼动机制与推荐界面</strong><small>相关论文 · 交互研究</small></div></a>
+              <a href="https://drive.google.com/drive/folders/1WNhK948TiEROvaezK4pMKJPczTxXRnRg"><span>11</span><div class="archive-entry"><strong>观看行为与数据集</strong><small>短视频观看 · 行为研究</small></div></a>
+              <a href="https://drive.google.com/drive/folders/1LCr3KwAp7daxhvQdP7DnMmBlO0KIwARz"><span>12</span><div class="archive-entry"><strong>推荐算法与评价</strong><small>时长偏差 · 推荐研究</small></div></a>
+              <a href="https://drive.google.com/drive/folders/1gj4PbTGTdHSkrukH03zJF7JUCnqLGV9A"><span>13</span><div class="archive-entry"><strong>认知与数字健康</strong><small>相关论文 · 研究背景</small></div></a>
+              <a href="https://github.com/tsinghua-fib-lab/ShortVideo_dataset"><span>14</span><div class="archive-entry"><strong>清华 ShortVideo 数据集</strong><small>数据集 · 官方项目</small></div></a>
+              <a href="https://drive.google.com/file/d/1vioV0YEekUTebgbE3kTtYY9NvownKW1z/view?usp=drivesdk"><span>15</span><div class="archive-entry"><strong>RecGaze</strong><small>眼动与推荐 · 2025 · 论文 PDF</small></div></a>
+              <a href="https://drive.google.com/file/d/1g2zFQchgMS2xuYNlWIdVDKbSNjp3dWyK/view?usp=drivesdk"><span>16</span><div class="archive-entry"><strong>SwipeDelay</strong><small>短视频划动行为 · 2026 · 论文 PDF</small></div></a>
+              <a href="https://drive.google.com/file/d/1L5lk0aUR9w_cUQHycHCFu75-my0pE6C2/view?usp=drivesdk"><span>17</span><div class="archive-entry"><strong>D2Q</strong><small>观看时长偏差 · 论文 PDF</small></div></a>
+            </div>
+            <p id="archive-empty" role="status" hidden>没有找到匹配的资料。</p>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-grid">
+        <div><a class="brand" href="#top"><img src="./mark.svg" alt="" width="25" height="25">DeAttention</a><p>短视频平滑退出研究</p></div>
+        <div><h2>探索项目</h2><a href="#demo">眼动互动</a><a href="#motivation">项目初衷</a><a href="#shares">同学分享</a><a href="#research">会话研究</a><a href="./models.html">模型介绍</a><a href="./studio/">眼动实验室</a><a href="./simulator/">短视频模拟</a></div>
+        <div><h2>研究资源</h2><a href="#archive">资料库</a><a href="https://cnnic.cn/NMediaFile/2026/0304/MAIN1772588317069TUXN3827X8.pdf#page=40">行业报告</a><button class="footer-link" type="button" data-privacy>隐私说明</button></div>
+      </div>
+    <div class="footer-bottom"><small>Copyright 2026 DeAttention · 科研项目</small></div>
+    </div>
+  </footer>
+  <dialog class="privacy-card" aria-labelledby="privacy-title" id="privacy">
+    <form method="dialog"><button class="dialog-close" type="submit" aria-label="关闭">×</button></form>
+    <div class="privacy-emblem"><svg aria-hidden="true" viewBox="0 0 65 46"><path fill="#eab789" stroke="#31231b" d="M49.157 15.69L44.58.655l-12.422 1.96L21.044.654l-8.499 2.615-6.538 5.23-4.576 9.153v11.114l4.576 8.5 7.846 5.23 10.46 1.96 7.845-2.614 9.153 2.615 11.768-2.615 7.846-7.846 1.96-7.191-1.308-5.884-1.96-5.23-10.46-3.922z"/><path fill="#634647" stroke="none" d="M17 13l5-3 4 3-2 5-5 1zm17 6 4-2 4 4-3 5-5-2zM13 28l5-1 5 5-4 5-6-3zm25 6 4-3 5 1-1 5-5 2zm14-13 4-1 4 4-2 4-5-2z"/></svg></div>
+    <h2 id="privacy-title">隐私说明</h2><p>首页样本不访问摄像头，也不使用追踪 Cookie。实验室的摄像头画面留在本机。若单独同意上传以运行模型，服务器会保存素材原件和预测结果，最长 7 天，也可提前删除。</p>
+    <p>短视频模拟器会将最近的播放时长、间隔和汇总特征发送至服务器即时预测。选片还会使用样本编号、观看偏好与点赞状态。点赞保存在本机。影子验证未开启真人研究日志或问卷。</p>
+    <a href="#research" data-close-privacy>了解研究边界</a>
+  </dialog>
+  <svg class="goo-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" version="1.1"><defs><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur"/><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="goo"/><feBlend in="SourceGraphic" in2="goo"/></filter></defs></svg>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "deattention-showcase",
+  "private": true,
+  "scripts": {
+    "start": "node --use-env-proxy preview.mjs",
+    "build": "node build.mjs",
+    "test": "node verify.cjs",
+    "test:studio": "node studio/verify-studio.cjs",
+    "test:simulator": "node --test simulator/session.test.mjs simulator/recommend-api.test.mjs research-video.test.mjs deploy/disk-video-pool.test.mjs",
+    "test:simulator:browser": "node simulator/verify-simulator.cjs"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "0.10.32"
+  }
+}

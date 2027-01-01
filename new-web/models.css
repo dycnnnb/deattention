@@ -1,0 +1,42 @@
+.atlas .wrap{width:min(1120px,91%);margin:auto}
+.atlas header{border-bottom:1px solid #ffffff26}
+.atlas header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:72px;gap:10px}
+/* From Uiverse.io by themrsami - https://uiverse.io/themrsami/quick-zebra-71
+MIT License, Copyright (c) themrsami (themrsami) */
+.tree{position:relative;color:#f3f5ed;z-index:3;float:right;margin-top:-10px}
+.atlas #demo h1{clear:both;padding-top:10px}
+.tree summary,.tree nav{background:#181b1a;border:1px solid #ffffff29;padding:8px 16px;border-radius:6px;box-shadow:0 8px 24px #0004}
+.tree summary{display:flex;align-items:center;gap:16px;cursor:pointer}
+.tree nav{position:absolute;right:0;top:100%;width:256px;border-color:#3c4541;padding:16px;animation:tree-in 1s}
+.tree nav a{display:block;padding:6px 0 6px 16px;font-size:14px;color:#a2e2d9}
+.tree nav a:hover,.tree nav a:focus-visible{color:var(--lime)}
+.tree summary:hover,.tree[open] summary{color:var(--lime);border-color:#e0ff6980;background:#22291f}
+.tree summary svg{stroke:none}
+@keyframes tree-in{from{opacity:0}to{opacity:1}}
+.atlas section{padding:54px 0;border-bottom:1px solid #ffffff30}
+.atlas main small,.atlas article a,.atlas section>a{color:var(--lime);font:14px var(--mono)}
+.atlas main :is(h1,h2){font-size:38px;line-height:1.25;margin:16px 0}
+.atlas main p{color:#c1c5c8;line-height:1.85;max-width:82ch;margin:16px 0}
+.params summary{color:#a2e2d9;cursor:pointer}
+.scroll{overflow:auto;max-height:420px}
+.atlas table{width:100%;text-align:right;white-space:nowrap;font:14px var(--mono)}
+.atlas td,.atlas th{padding:10px;border-bottom:1px solid #333}
+.atlas th{position:sticky;top:0;background:#212325}
+.atlas td:first-child,.atlas th:first-child{text-align:left}
+.atlas article{display:grid;grid-template-columns:210px 1fr;gap:24px;padding:22px 0;border-top:1px solid #ffffff21}
+.atlas article b{color:#a2e2d9}.atlas article p{margin:0}
+.atlas .equation{margin:10px 0 14px;padding:6px 0 6px 14px;border-left:2px solid var(--lime);color:var(--lime);font:20px/1.85 "Cambria Math",Georgia,serif;overflow-wrap:anywhere}
+.atlas .equation :is(sub,sup){font-size:65%;line-height:0}
+.atlas article>div{min-width:0}
+#scores div{display:grid;grid-template-columns:128px 1fr 58px;align-items:center;gap:14px;margin:14px 0;font:14px var(--mono)}
+#scores progress{width:100%;accent-color:#9de5db;height:10px}
+#scores div:last-child progress{accent-color:var(--lime)}
+@media(max-width:580px){
+.atlas main :is(h1,h2){font-size:27px}.atlas article{grid-template-columns:1fr;gap:12px}
+.atlas main small{font-size:11px}
+
+
+
+.tree summary{gap:6px;padding:8px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.tree nav{animation:none!important}}
